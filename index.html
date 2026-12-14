@@ -20,11 +20,12 @@
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '2660824541050625');
+  fbq('set', 'autoConfig', false, '2360619114701369'); // no automatic SubscribedButtonClick
+  fbq('init', '2360619114701369');
   fbq('track', 'PageView');
   </script>
   <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=2660824541050625&ev=PageView&noscript=1"
+  src="https://www.facebook.com/tr?id=2360619114701369&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -143,5 +144,16 @@
     <p class="hint">Telegram will open. Tap Join there to get in.</p>
     <p class="note">18+ only. Predictions are opinions, and results are never guaranteed.</p>
   </main>
+  <script>
+  // Leaving straight away cancels Meta's Subscribe request, so open Telegram 0.6s after the click.
+  document.querySelector('.join').addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var link = this;
+    link.style.pointerEvents = 'none'; // a double tap must not count twice
+    setTimeout(function () { location.href = link.href; }, 600);
+    setTimeout(function () { link.style.pointerEvents = ''; }, 3000);
+  });
+  </script>
 </body>
 </html>
